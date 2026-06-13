@@ -1,0 +1,21 @@
+* Dual RC Ladder
+
+R1 int in 10k
+V1 in 0 dc 0 PULSE (0 5 1m 1m 1m 10m 1)
+R2 out int 1k
+C1 int 0 1u
+C2 out 0 100n
+
+
+.control
+
+* The time constant of our low pass filter is dominated by R1C1 and is about 1uF*10kOhm = 10ms.
+* So we might be well off by starting at 0 and simulate until 50 ms.
+* We should use 1000 points, so step size is 50 us.
+tran 50u 50m
+
+plot in out
+
+.endc
+
+.end

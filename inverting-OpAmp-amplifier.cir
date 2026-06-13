@@ -1,0 +1,28 @@
+.title Inverting OpAmp amplifier
+* File: inverting-OpAmp-amplifier.cir
+
+.include Lm358.mod
+* The model requires a sequence
+*   non-inverting input
+*   inverting input
+*   positive power supply
+*   negative power supply
+*   output
+
+XU1 3 2 7 4 6 LM358/NS
+R1 2 in 1k
+Vin in 0 dc 0 ac 1
+Vp 7 0 5
+Vm 4 0 -5
+Vin+ 3 0 0
+R2 6 2 100k
+
+.control
+dc Vin -50m 50m 2m
+plot v(in) v(6)
+.endc
+
+.end
+
+
+

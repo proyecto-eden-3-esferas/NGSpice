@@ -1,0 +1,2 @@
+* Select PSpice compatibility:
+set ngbehavior = ps

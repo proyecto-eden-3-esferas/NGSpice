@@ -1,0 +1,26 @@
+Transient Response of a Linear Network
+
+** Circuit Description **
+
+* input signal source
+Vi 1 0 SIN ( 0V 10V 60Hz )
+* linear network
+R1      1   2   1Ohm
+C1      2   0   2.65mF
+Rload   3   0   10Ohm
+E1      3   0   2   0   10
+
+** Analysis Request **
+* compute transient response of circuit over three full
+* periods (50 ms) of the 60 Hz sine-wave input with a 1 ms
+* sampling interval
+.TRAN 1ms 50ms 0ms 1ms
+
+** Output Request **
+* print the output and input time-varying waveforms
+.PRINT TRAN V(3) V(1)
+* plot the output and input time-varying waveforms
+* set the range of the y-axis between -100 and +100 V
+.PLOT TRAN V(3) V(1) (-100,+100)
+
+.END
